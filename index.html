@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balanced Scorecard — Sistema de Información Corporativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #15181f;
+    --surface2: #1c2029;
+    --border: #272c38;
+    --accent: #e8c547;
+    --accent2: #4de0b0;
+    --fin: #5b8fff;
+    --cli: #ff7f5b;
+    --int: #a77bff;
+    --apr: #4de0b0;
+    --text: #e8eaf0;
+    --text-muted: #7a8199;
+    --good: #2ecc71;
+    --regular: #f39c12;
+    --bad: #e74c3c;
+    --radius: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 16px 0;
+    margin-right: 40px;
+    white-space: nowrap;
+  }
+  .nav-tabs { display: flex; gap: 0; flex-wrap: wrap; }
+  .nav-tab {
+    padding: 18px 18px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  /* MAIN */
+  main { padding: 32px; max-width: 1400px; margin: 0 auto; }
+  .page { display: none; }
+  .page.active { display: block; }
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  /* FORM ELEMENTS */
+  label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
+  input[type=text], input[type=number], textarea, select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: border-color .2s;
+    outline: none;
+  }
+  input[type=text]:focus, input[type=number]:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .field { margin-bottom: 14px; }
+  /* BUTTONS */
+  .btn {
+    padding: 9px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--accent); color: #111; }
+  .btn-primary:hover { background: #f0d060; }
+  .btn-danger { background: transparent; border: 1px solid var(--bad); color: var(--bad); font-size: 11px; padding: 5px 10px; }
+  .btn-danger:hover { background: var(--bad); color: #fff; }
+  .btn-sm { padding: 5px 12px; font-size: 11px; }
+  /* INICIO */
+  .inicio-hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+  .inicio-hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .inicio-hero p {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 500px;
+    margin: 0 auto 10px;
+  }
+  .inicio-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pers-card {
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid transparent;
+  }
+  .pers-card:hover { transform: translateY(-3px); }
+  .pers-card.fin { background: rgba(91,143,255,.12); border-color: var(--fin); }
+  .pers-card.cli { background: rgba(255,127,91,.12); border-color: var(--cli); }
+  .pers-card.int { background: rgba(167,123,255,.12); border-color: var(--int); }
+  .pers-card.apr { background: rgba(77,224,176,.12); border-color: var(--apr); }
+  .pers-icon { font-size: 32px; margin-bottom: 12px; }
+  .pers-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .pers-card.fin .pers-name { color: var(--fin); }
+  .pers-card.cli .pers-name { color: var(--cli); }
+  .pers-card.int .pers-name { color: var(--int); }
+  .pers-card.apr .pers-name { color: var(--apr); }
+  .pers-weight { font-size: 28px; font-weight: 300; color: var(--text-muted); }
+  .pers-label { font-size: 11px; color: var(--text-muted); }
+  /* CUADRO DE MANDO */
+  .semaforo-table { width: 100%; border-collapse: collapse; }
+  .semaforo-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .semaforo-table td { padding: 14px; border-bottom: 1px solid var(--border); }
+  .semaforo-table tr:last-child td { border-bottom: none; }
+  .pers-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-fin { background: rgba(91,143,255,.18); color: var(--fin); }
+  .badge-cli { background: rgba(255,127,91,.18); color: var(--cli); }
+  .badge-int { background: rgba(167,123,255,.18); color: var(--int); }
+  .badge-apr { background: rgba(77,224,176,.18); color: var(--apr); }
+  .semaforo {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    vertical-align: middle;
+  }
+  .sem-good { background: var(--good); box-shadow: 0 0 6px var(--good); }
+  .sem-regular { background: var(--regular); box-shadow: 0 0 6px var(--regular); }
+  .sem-bad { background: var(--bad); box-shadow: 0 0 6px var(--bad); }
+  .sem-na { background: var(--border); }
+  .total-row td { font-weight: 600; background: var(--surface2); }
+  .factor-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    text-align: center;
+    padding: 20px;
+  }
+  .factor-label { font-size: 12px; color: var(--text-muted); text-align: center; text-transform: uppercase; letter-spacing: 0.08em; }
+  .rangos {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .rango-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  /* PERSPECTIVAS */
+  .perspectiva-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+  }
+  .ph-fin { background: rgba(91,143,255,.1); border-left: 3px solid var(--fin); }
+  .ph-cli { background: rgba(255,127,91,.1); border-left: 3px solid var(--cli); }
+  .ph-int { background: rgba(167,123,255,.1); border-left: 3px solid var(--int); }
+  .ph-apr { background: rgba(77,224,176,.1); border-left: 3px solid var(--apr); }
+  .ph-icon { font-size: 24px; }
+  .ph-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; }
+  .ph-fin .ph-title { color: var(--fin); }
+  .ph-cli .ph-title { color: var(--cli); }
+  .ph-int .ph-title { color: var(--int); }
+  .ph-apr .ph-title { color: var(--apr); }
+  /* INDICADOR CARD */
+  .ind-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .ind-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .ind-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+  .ind-grid { display: grid; grid-template-columns: repeat(3, 1fr) 120px 130px 80px; gap: 12px; align-items: end; margin-top: 12px; }
+  .factor-display {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    margin-top: 4px;
+  }
+  .cumpl-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .cumpl-fill { height: 100%; border-radius: 2px; transition: width .4s; }
+  .add-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    width: 100%;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 8px;
+  }
+  .add-btn:hover { border-color: var(--accent); color: var(--accent); }
+  /* TENDENCIAS */
+  .tendencias-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tend-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .tend-ind { font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+  .tend-vals { display: flex; gap: 12px; }
+  .tend-val { flex: 1; }
+  .tend-val-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .tend-val-num { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; }
+  .tend-ratio { font-size: 20px; font-weight: 700; color: var(--accent); }
+  /* INDICADORES DE GESTION */
+  .ig-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .ig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ig-field { margin-bottom: 10px; }
+  .ig-field label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+  .ig-field input, .ig-field textarea { font-size: 13px; }
+  /* SAVE BAR */
+  .save-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+  }
+  .save-status { font-size: 12px; color: var(--text-muted); }
+  .save-status.saved { color: var(--good); }
+  pb { padding-bottom: 60px; display: block; }
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .section-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 28px; }
+  /* MISION/VISION */
+  .mv-card { position: relative; overflow: hidden; }
+  .mv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+  /* RESPONSIVE */
+  @media(max-width: 900px) {
+    .inicio-cards { grid-template-columns: 1fr 1fr; }
+    .tendencias-grid { grid-template-columns: 1fr 1fr; }
+    .ind-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .ig-grid { grid-template-columns: 1fr; }
+  }
+  @media(max-width: 600px) {
+    .inicio-cards { grid-template-columns: 1fr; }
+    .tendencias-grid { grid-template-columns: 1fr; }
+    main { padding: 16px; }
+    nav { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">BSC</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="goTo('inicio')">Inicio</div>
+    <div class="nav-tab" onclick="goTo('mision')">Misión</div>
+    <div class="nav-tab" onclick="goTo('vision')">Visión</div>
+    <div class="nav-tab" onclick="goTo('metas')">Metas</div>
+    <div class="nav-tab" onclick="goTo('politicas')">Políticas</div>
+    <div class="nav-tab" onclick="goTo('objetivos')">Objetivos</div>
+    <div class="nav-tab" onclick="goTo('cuadro')">Cuadro de Mando</div>
+    <div class="nav-tab" onclick="goTo('financiera')">Financiera</div>
+    <div class="nav-tab" onclick="goTo('cliente')">Cliente</div>
+    <div class="nav-tab" onclick="goTo('interna')">Interna</div>
+    <div class="nav-tab" onclick="goTo('aprendizaje')">Aprendizaje</div>
+    <div class="nav-tab" onclick="goTo('tendencias')">Tendencias</div>
+    <div class="nav-tab" onclick="goTo('indicadores')">Indicadores de Gestión</div>
+  </div>
+</nav>
+
+<main>
+
+<!-- INICIO -->
+<div id="page-inicio" class="page active">
+  <div class="inicio-hero">
+    <h1>Balanced Scorecard</h1>
+    <p>Sistema de Información Corporativa — Gestión Estratégica Integral</p>
+    <div class="field" style="max-width:320px;margin:0 auto;margin-top:16px;">
+      <label>Nombre de la organización</label>
+      <input type="text" id="org-name" placeholder="Ej: Al Arz Delicias Árabes" oninput="save()">
+    </div>
+    <div class="field" style="max-width:320px;margin:0 auto;">
+      <label>Año de gestión</label>
+      <input type="text" id="org-year" placeholder="2025" oninput="save()">
+    </div>
+  </div>
+  <div class="inicio-cards">
+    <div class="pers-card fin" onclick="goTo('financiera')">
+      <div class="pers-icon">💰</div>
+      <div class="pers-name">Financiera</div>
+      <div class="pers-weight" id="ic-fin-factor">–</div>
+      <div class="pers-label">Peso: <span id="ic-fin-peso">35</span>%</div>
+    </div>
+    <div class="pers-card cli" onclick="goTo('cliente')">
+      <div class="pers-icon">🤝</div>
+      <div class="pers-name">Cliente</div>
+      <div class="pers-weight" id="ic-cli-factor">–</div>
+      <div class="pers-label">Peso: <span id="ic-cli-peso">30</span>%</div>
+    </div>
+    <div class="pers-card int" onclick="goTo('interna')">
+      <div class="pers-icon">⚙️</div>
+      <div class="pers-name">Interna</div>
+      <div class="pers-weight" id="ic-int-factor">–</div>
+      <div class="pers-label">Peso: <span id="ic-int-peso">20</span>%</div>
+    </div>
+    <div class="pers-card apr" onclick="goTo('aprendizaje')">
+      <div class="pers-icon">📚</div>
+      <div class="pers-name">Aprendizaje</div>
+      <div class="pers-weight" id="ic-apr-factor">–</div>
+      <div class="pers-label">Peso: <span id="ic-apr-peso">15</span>%</div>
+    </div>
+  </div>
+</div>
+
+<!-- MISION -->
+<div id="page-mision" class="page">
+  <div class="section-title">Misión</div>
+  <div class="section-sub">Propósito fundamental de la organización</div>
+  <div class="card mv-card">
+    <div class="card-title">Enunciado de Misión</div>
+    <textarea id="mision-text" rows="6" placeholder="Describe la misión de la organización..." oninput="save()"></textarea>
+  </div>
+</div>
+
+<!-- VISION -->
+<div id="page-vision" class="page">
+  <div class="section-title">Visión</div>
+  <div class="section-sub">Estado futuro deseado de la organización</div>
+  <div class="card mv-card" style="--accent:var(--accent2)">
+    <div class="card-title">Enunciado de Visión</div>
+    <textarea id="vision-text" rows="6" placeholder="Describe la visión de la organización..." oninput="save()"></textarea>
+  </div>
+</div>
+
+<!-- METAS -->
+<div id="page-metas" class="page">
+  <div class="section-title">Metas</div>
+  <div class="section-sub">Objetivos cuantificables del período</div>
+  <div id="metas-container"></div>
+  <button class="add-btn" onclick="addMeta()">＋ Agregar Meta</button>
+</div>
+
+<!-- POLITICAS -->
+<div id="page-politicas" class="page">
+  <div class="section-title">Políticas</div>
+  <div class="section-sub">Lineamientos que guían las decisiones</div>
+  <div id="politicas-container"></div>
+  <button class="add-btn" onclick="addPolitica()">＋ Agregar Política</button>
+</div>
+
+<!-- OBJETIVOS -->
+<div id="page-objetivos" class="page">
+  <div class="section-title">Objetivos Estratégicos</div>
+  <div class="section-sub">Objetivos alineados con cada perspectiva</div>
+  <div id="objetivos-container"></div>
+  <button class="add-btn" onclick="addObjetivo()">＋ Agregar Objetivo</button>
+</div>
+
+<!-- CUADRO DE MANDO -->
+<div id="page-cuadro" class="page">
+  <div class="section-title">Cuadro de Mando Integral</div>
+  <div class="section-sub">Resumen consolidado de las cuatro perspectivas</div>
+  <div style="display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:start;">
+    <div class="card">
+      <div class="card-title">Perspectivas</div>
+      <table class="semaforo-table">
+        <thead>
+          <tr>
+            <th>Perspectiva</th>
+            <th>Factor Real</th>
+            <th>Peso Específico</th>
+            <th>Factor Homogéneo</th>
+            <th>Semáforo</th>
+          </tr>
+        </thead>
+        <tbody id="cuadro-tbody">
+          <tr>
+            <td><span class="pers-badge badge-fin">Financiera</span></td>
+            <td id="cm-fin-real">0</td>
+            <td><input type="number" id="cm-fin-peso" value="35" min="0" max="100" style="width:70px" oninput="calcCuadro();save()"></td>
+            <td id="cm-fin-hom">0</td>
+            <td><span class="semaforo sem-na" id="cm-fin-sem"></span></td>
+          </tr>
+          <tr>
+            <td><span class="pers-badge badge-cli">Cliente</span></td>
+            <td id="cm-cli-real">0</td>
+            <td><input type="number" id="cm-cli-peso" value="30" min="0" max="100" style="width:70px" oninput="calcCuadro();save()"></td>
+            <td id="cm-cli-hom">0</td>
+            <td><span class="semaforo sem-na" id="cm-cli-sem"></span></td>
+          </tr>
+          <tr>
+            <td><span class="pers-badge badge-int">Interna</span></td>
+            <td id="cm-int-real">0</td>
+            <td><input type="number" id="cm-int-peso" value="20" min="0" max="100" style="width:70px" oninput="calcCuadro();save()"></td>
+            <td id="cm-int-hom">0</td>
+            <td><span class="semaforo sem-na" id="cm-int-sem"></span></td>
+          </tr>
+          <tr>
+            <td><span class="pers-badge badge-apr">Aprendizaje</span></td>
+            <td id="cm-apr-real">0</td>
+            <td><input type="number" id="cm-apr-peso" value="15" min="0" max="100" style="width:70px" oninput="calcCuadro();save()"></td>
+            <td id="cm-apr-hom">0</td>
+            <td><span class="semaforo sem-na" id="cm-apr-sem"></span></td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL</td>
+            <td>—</td>
+            <td id="cm-total-peso">100</td>
+            <td id="cm-total-hom">0</td>
+            <td><span class="semaforo" id="cm-total-sem"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card" style="text-align:center">
+        <div class="card-title" style="text-align:center">Factor Total</div>
+        <div class="factor-big" id="cm-factor-big" style="color:var(--accent)">0%</div>
+        <div class="factor-label">Cumplimiento Global BSC</div>
+        <div class="rangos">
+          <div class="rango-item"><span class="semaforo sem-bad"></span> 0–59</div>
+          <div class="rango-item"><span class="semaforo sem-regular"></span> 60–79</div>
+          <div class="rango-item"><span class="semaforo sem-good"></span> 80–100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PERSPECTIVA FINANCIERA -->
+<div id="page-financiera" class="page">
+  <div class="perspectiva-header ph-fin">
+    <div class="ph-icon">💰</div>
+    <div>
+      <div class="ph-title">Perspectiva Financiera</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Peso asignado: <strong id="fin-peso-disp">35</strong>%</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Objetivo General</div>
+    <textarea id="fin-obj-gral" rows="3" placeholder="Objetivo general de la perspectiva financiera..." oninput="save()"></textarea>
+  </div>
+  <div id="fin-inds"></div>
+  <button class="add-btn" onclick="addIndicador('fin')">＋ Agregar Indicador Financiero</button>
+  <pb></pb>
+</div>
+
+<!-- PERSPECTIVA CLIENTE -->
+<div id="page-cliente" class="page">
+  <div class="perspectiva-header ph-cli">
+    <div class="ph-icon">🤝</div>
+    <div>
+      <div class="ph-title">Perspectiva Cliente</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Peso asignado: <strong id="cli-peso-disp">30</strong>%</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Objetivo General</div>
+    <textarea id="cli-obj-gral" rows="3" placeholder="Objetivo general de la perspectiva cliente..." oninput="save()"></textarea>
+  </div>
+  <div id="cli-inds"></div>
+  <button class="add-btn" onclick="addIndicador('cli')">＋ Agregar Indicador de Cliente</button>
+  <pb></pb>
+</div>
+
+<!-- PERSPECTIVA INTERNA -->
+<div id="page-interna" class="page">
+  <div class="perspectiva-header ph-int">
+    <div class="ph-icon">⚙️</div>
+    <div>
+      <div class="ph-title">Perspectiva de Procesos Internos</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Peso asignado: <strong id="int-peso-disp">20</strong>%</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Objetivo General</div>
+    <textarea id="int-obj-gral" rows="3" placeholder="Objetivo general de la perspectiva interna..." oninput="save()"></textarea>
+  </div>
+  <div id="int-inds"></div>
+  <button class="add-btn" onclick="addIndicador('int')">＋ Agregar Indicador Interno</button>
+  <pb></pb>
+</div>
+
+<!-- PERSPECTIVA APRENDIZAJE -->
+<div id="page-aprendizaje" class="page">
+  <div class="perspectiva-header ph-apr">
+    <div class="ph-icon">📚</div>
+    <div>
+      <div class="ph-title">Perspectiva de Aprendizaje y Crecimiento</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Peso asignado: <strong id="apr-peso-disp">15</strong>%</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Objetivo General</div>
+    <textarea id="apr-obj-gral" rows="3" placeholder="Objetivo general de la perspectiva de aprendizaje..." oninput="save()"></textarea>
+  </div>
+  <div id="apr-inds"></div>
+  <button class="add-btn" onclick="addIndicador('apr')">＋ Agregar Indicador de Aprendizaje</button>
+  <pb></pb>
+</div>
+
+<!-- TENDENCIAS -->
+<div id="page-tendencias" class="page">
+  <div class="section-title">Tendencias</div>
+  <div class="section-sub">Seguimiento mensual de indicadores por perspectiva</div>
+  <div id="tend-fin-section">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fin);margin:20px 0 12px;">Perspectiva Financiera</div>
+    <div class="tendencias-grid" id="tend-fin-grid"></div>
+  </div>
+  <div id="tend-cli-section">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--cli);margin:20px 0 12px;">Perspectiva Cliente</div>
+    <div class="tendencias-grid" id="tend-cli-grid"></div>
+  </div>
+  <div id="tend-int-section">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--int);margin:20px 0 12px;">Perspectiva Interna</div>
+    <div class="tendencias-grid" id="tend-int-grid"></div>
+  </div>
+  <div id="tend-apr-section">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--apr);margin:20px 0 12px;">Perspectiva Aprendizaje</div>
+    <div class="tendencias-grid" id="tend-apr-grid"></div>
+  </div>
+  <button class="add-btn" onclick="addTendencia()">＋ Agregar Tendencia</button>
+  <pb></pb>
+</div>
+
+<!-- INDICADORES DE GESTION -->
+<div id="page-indicadores" class="page">
+  <div class="section-title">Indicadores de Gestión</div>
+  <div class="section-sub">Ficha técnica detallada de cada indicador</div>
+  <div id="ig-container"></div>
+  <button class="add-btn" onclick="addIG()">＋ Agregar Indicador de Gestión</button>
+  <pb></pb>
+</div>
+
+</main>
+
+<div class="save-bar">
+  <div class="save-status" id="save-status">Sin cambios guardados</div>
+  <div style="display:flex;gap:10px;">
+    <button class="btn" style="background:transparent;border:1px solid var(--border);color:var(--text-muted)" onclick="exportData()">⬇ Exportar JSON</button>
+    <button class="btn" style="background:transparent;border:1px solid var(--border);color:var(--text-muted)" onclick="document.getElementById('import-input').click()">⬆ Importar JSON</button>
+    <button class="btn btn-primary" onclick="manualSave()">💾 Guardar</button>
+  </div>
+  <input type="file" id="import-input" accept=".json" style="display:none" onchange="importData(event)">
+</div>
+
+<script>
+// ────────────────────────────────────────────
+// DATA MODEL
+// ────────────────────────────────────────────
+let data = {
+  org: { name: '', year: '2025' },
+  mision: '',
+  vision: '',
+  metas: [],
+  politicas: [],
+  objetivos: [],
+  cuadro: { fin_peso: 35, cli_peso: 30, int_peso: 20, apr_peso: 15 },
+  perspectivas: {
+    fin: { objGral: '', inds: [] },
+    cli: { objGral: '', inds: [] },
+    int: { objGral: '', inds: [] },
+    apr: { objGral: '', inds: [] }
+  },
+  tendencias: [],
+  indicadoresGestion: []
+};
+
+// ────────────────────────────────────────────
+// NAV
+// ────────────────────────────────────────────
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach(t => { if (t.textContent.trim().toLowerCase().includes(pageLabel(page))) t.classList.add('active'); });
+  // match by onclick
+  tabs.forEach(t => { if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'"+page+"'")) t.classList.add('active'); });
+  updateCuadro();
+}
+function pageLabel(p) { return p; }
+
+// ────────────────────────────────────────────
+// SAVE / LOAD
+// ────────────────────────────────────────────
+let saveTimer = null;
+function save() {
+  collectData();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    localStorage.setItem('bsc_data', JSON.stringify(data));
+    setStatus('Guardado automáticamente ✓', true);
+  }, 800);
+}
+function manualSave() {
+  collectData();
+  localStorage.setItem('bsc_data', JSON.stringify(data));
+  setStatus('Guardado ✓', true);
+}
+function setStatus(msg, ok) {
+  const el = document.getElementById('save-status');
+  el.textContent = msg;
+  el.className = 'save-status' + (ok ? ' saved' : '');
+}
+function collectData() {
+  data.org.name = v('org-name');
+  data.org.year = v('org-year');
+  data.mision = v('mision-text');
+  data.vision = v('vision-text');
+  data.cuadro.fin_peso = num('cm-fin-peso');
+  data.cuadro.cli_peso = num('cm-cli-peso');
+  data.cuadro.int_peso = num('cm-int-peso');
+  data.cuadro.apr_peso = num('cm-apr-peso');
+  data.perspectivas.fin.objGral = v('fin-obj-gral');
+  data.perspectivas.cli.objGral = v('cli-obj-gral');
+  data.perspectivas.int.objGral = v('int-obj-gral');
+  data.perspectivas.apr.objGral = v('apr-obj-gral');
+  // collect metas
+  data.metas = collectItems('meta');
+  data.politicas = collectItems('pol');
+  data.objetivos = collectObjItems();
+  // indicators
+  ['fin','cli','int','apr'].forEach(p => {
+    data.perspectivas[p].inds = collectInds(p);
+  });
+  data.tendencias = collectTendencias();
+  data.indicadoresGestion = collectIGs();
+}
+function v(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+function num(id) { const el = document.getElementById(id); return el ? (parseFloat(el.value)||0) : 0; }
+
+function loadData() {
+  const raw = localStorage.getItem('bsc_data');
+  if (!raw) return;
+  try { data = JSON.parse(raw); } catch(e) { return; }
+  // populate static fields
+  setVal('org-name', data.org?.name);
+  setVal('org-year', data.org?.year);
+  setVal('mision-text', data.mision);
+  setVal('vision-text', data.vision);
+  setVal('cm-fin-peso', data.cuadro?.fin_peso ?? 35);
+  setVal('cm-cli-peso', data.cuadro?.cli_peso ?? 30);
+  setVal('cm-int-peso', data.cuadro?.int_peso ?? 20);
+  setVal('cm-apr-peso', data.cuadro?.apr_peso ?? 15);
+  setVal('fin-obj-gral', data.perspectivas?.fin?.objGral);
+  setVal('cli-obj-gral', data.perspectivas?.cli?.objGral);
+  setVal('int-obj-gral', data.perspectivas?.int?.objGral);
+  setVal('apr-obj-gral', data.perspectivas?.apr?.objGral);
+  // metas
+  (data.metas||[]).forEach(m => addMeta(m));
+  (data.politicas||[]).forEach(p => addPolitica(p));
+  (data.objetivos||[]).forEach(o => addObjetivo(o));
+  ['fin','cli','int','apr'].forEach(p => {
+    (data.perspectivas?.[p]?.inds||[]).forEach(ind => addIndicador(p, ind));
+  });
+  (data.tendencias||[]).forEach(t => addTendencia(t));
+  (data.indicadoresGestion||[]).forEach(ig => addIG(ig));
+  updateCuadro();
+}
+function setVal(id, val) { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; }
+
+// ────────────────────────────────────────────
+// METAS
+// ────────────────────────────────────────────
+let metaIdx = 0;
+function addMeta(d) {
+  const i = metaIdx++;
+  const c = document.getElementById('metas-container');
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.id = 'meta-' + i;
+  div.innerHTML = `
+    <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      Meta #${i+1}
+      <button class="btn btn-danger" onclick="removeEl('meta-${i}');save()">✕ Eliminar</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Descripción de la Meta</label><textarea id="meta-desc-${i}" rows="2" oninput="save()">${d?.desc||''}</textarea></div>
+      <div class="field"><label>Indicador de Medición</label><input type="text" id="meta-ind-${i}" value="${d?.ind||''}" oninput="save()"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field"><label>Valor Meta</label><input type="number" id="meta-val-${i}" value="${d?.val||''}" oninput="save()"></div>
+      <div class="field"><label>Plazo</label><input type="text" id="meta-plazo-${i}" value="${d?.plazo||''}" placeholder="Ej: Q4 2025" oninput="save()"></div>
+      <div class="field"><label>Responsable</label><input type="text" id="meta-resp-${i}" value="${d?.resp||''}" oninput="save()"></div>
+    </div>`;
+  c.appendChild(div);
+}
+function collectItems(prefix) {
+  const items = [];
+  document.querySelectorAll(`[id^="${prefix}-desc-"]`).forEach(el => {
+    const i = el.id.split('-').pop();
+    items.push({
+      desc: el.value,
+      ind: v(`${prefix}-ind-${i}`),
+      val: v(`${prefix}-val-${i}`),
+      plazo: v(`${prefix}-plazo-${i}`),
+      resp: v(`${prefix}-resp-${i}`)
+    });
+  });
+  return items;
+}
+
+// ────────────────────────────────────────────
+// POLITICAS
+// ────────────────────────────────────────────
+let polIdx = 0;
+function addPolitica(d) {
+  const i = polIdx++;
+  const c = document.getElementById('politicas-container');
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.id = 'pol-' + i;
+  div.innerHTML = `
+    <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      Política #${i+1}
+      <button class="btn btn-danger" onclick="removeEl('pol-${i}');save()">✕ Eliminar</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Descripción de la Política</label><textarea id="pol-desc-${i}" rows="3" oninput="save()">${d?.desc||''}</textarea></div>
+      <div class="field"><label>Área / Perspectiva</label><input type="text" id="pol-ind-${i}" value="${d?.ind||''}" oninput="save()"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field"><label>Vigencia</label><input type="text" id="pol-val-${i}" value="${d?.val||''}" oninput="save()"></div>
+      <div class="field"><label>Responsable</label><input type="text" id="pol-plazo-${i}" value="${d?.plazo||''}" oninput="save()"></div>
+      <div class="field"><label>Estado</label><select id="pol-resp-${i}" oninput="save()"><option value="Activa">Activa</option><option value="Revisión">En Revisión</option><option value="Inactiva">Inactiva</option></select></div>
+    </div>`;
+  c.appendChild(div);
+  if (d?.resp) setVal(`pol-resp-${i}`, d.resp);
+}
+
+// ────────────────────────────────────────────
+// OBJETIVOS
+// ────────────────────────────────────────────
+let objIdx = 0;
+function addObjetivo(d) {
+  const i = objIdx++;
+  const c = document.getElementById('objetivos-container');
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.id = 'obj-' + i;
+  div.innerHTML = `
+    <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      Objetivo Estratégico #${i+1}
+      <button class="btn btn-danger" onclick="removeEl('obj-${i}');save()">✕ Eliminar</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Perspectiva</label>
+        <select id="obj-pers-${i}" onchange="save()">
+          <option value="fin">Financiera</option>
+          <option value="cli">Cliente</option>
+          <option value="int">Interna</option>
+          <option value="apr">Aprendizaje</option>
+        </select>
+      </div>
+      <div class="field"><label>Objetivo General</label><input type="text" id="obj-gral-${i}" value="${d?.gral||''}" oninput="save()"></div>
+    </div>
+    <div class="field"><label>Objetivo Estratégico</label><textarea id="obj-est-${i}" rows="3" oninput="save()">${d?.est||''}</textarea></div>
+    <div class="grid-3">
+      <div class="field"><label>Meta</label><input type="text" id="obj-meta-${i}" value="${d?.meta||''}" oninput="save()"></div>
+      <div class="field"><label>Indicador</label><input type="text" id="obj-ind-${i}" value="${d?.ind||''}" oninput="save()"></div>
+      <div class="field"><label>Responsable</label><input type="text" id="obj-resp-${i}" value="${d?.resp||''}" oninput="save()"></div>
+    </div>`;
+  c.appendChild(div);
+  if (d?.pers) setVal(`obj-pers-${i}`, d.pers);
+}
+function collectObjItems() {
+  const items = [];
+  document.querySelectorAll('[id^="obj-est-"]').forEach(el => {
+    const i = el.id.split('-').pop();
+    items.push({
+      pers: v(`obj-pers-${i}`), gral: v(`obj-gral-${i}`), est: el.value,
+      meta: v(`obj-meta-${i}`), ind: v(`obj-ind-${i}`), resp: v(`obj-resp-${i}`)
+    });
+  });
+  return items;
+}
+
+// ────────────────────────────────────────────
+// INDICADORES POR PERSPECTIVA
+// ────────────────────────────────────────────
+const pColors = { fin: 'var(--fin)', cli: 'var(--cli)', int: 'var(--int)', apr: 'var(--apr)' };
+let indIdx = { fin: 0, cli: 0, int: 0, apr: 0 };
+
+function addIndicador(p, d) {
+  const i = indIdx[p]++;
+  const c = document.getElementById(p + '-inds');
+  const div = document.createElement('div');
+  div.className = 'ind-card';
+  div.id = `ind-${p}-${i}`;
+  div.style.borderLeft = `3px solid ${pColors[p]}`;
+  div.innerHTML = `
+    <div class="ind-card-header">
+      <span class="ind-num">Indicador ${i+1}</span>
+      <button class="btn btn-danger btn-sm" onclick="removeEl('ind-${p}-${i}');calcPerspectiva('${p}');save()">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Objetivo Estratégico</label><input type="text" id="ind-${p}-obj-${i}" value="${d?.obj||''}" oninput="save()"></div>
+      <div class="field"><label>Meta</label><input type="text" id="ind-${p}-meta-${i}" value="${d?.meta||''}" oninput="save()"></div>
+    </div>
+    <div class="field"><label>Indicador</label><input type="text" id="ind-${p}-nombre-${i}" value="${d?.nombre||''}" oninput="save()"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 120px 130px 80px;gap:12px;align-items:end;margin-top:4px;">
+      <div class="field">
+        <label>Valor Ideal</label>
+        <input type="number" id="ind-${p}-ideal-${i}" value="${d?.ideal||''}" step="any" oninput="calcIndicador('${p}','${i}');save()">
+      </div>
+      <div class="field">
+        <label>Valor Actual</label>
+        <input type="number" id="ind-${p}-actual-${i}" value="${d?.actual||''}" step="any" oninput="calcIndicador('${p}','${i}');save()">
+      </div>
+      <div class="field">
+        <label>Peso Específico (%)</label>
+        <input type="number" id="ind-${p}-peso-${i}" value="${d?.peso||''}" min="0" max="100" oninput="calcPerspectiva('${p}');save()">
+      </div>
+      <div class="field">
+        <label>% Cumplimiento</label>
+        <div class="factor-display" id="ind-${p}-cumpl-${i}" style="color:${pColors[p]}">–</div>
+        <div class="cumpl-bar"><div class="cumpl-fill" id="ind-${p}-bar-${i}" style="background:${pColors[p]}"></div></div>
+      </div>
+      <div class="field">
+        <label>Factor Homogéneo</label>
+        <div class="factor-display" id="ind-${p}-fh-${i}" style="font-size:16px;color:var(--text-muted)">–</div>
+      </div>
+      <div class="field">
+        <label>Semáforo</label>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:6px;">
+          <span class="semaforo sem-na" id="ind-${p}-sem-${i}"></span>
+          <span id="ind-${p}-semtxt-${i}" style="font-size:11px;color:var(--text-muted)"></span>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:8px;">
+      <div class="field"><label>Rango Bueno (≥)</label><input type="number" id="ind-${p}-rbue-${i}" value="${d?.rbue??80}" step="any" oninput="calcIndicador('${p}','${i}');save()"></div>
+      <div class="field"><label>Rango Regular (≥)</label><input type="number" id="ind-${p}-rreg-${i}" value="${d?.rreg??60}" step="any" oninput="calcIndicador('${p}','${i}');save()"></div>
+      <div class="field"><label>Resultado / Observación</label><input type="text" id="ind-${p}-res-${i}" value="${d?.res||''}" oninput="save()"></div>
+    </div>`;
+  c.appendChild(div);
+  if (d) { calcIndicador(p, i); }
+}
+
+function calcIndicador(p, i) {
+  const ideal = parseFloat(document.getElementById(`ind-${p}-ideal-${i}`)?.value) || 0;
+  const actual = parseFloat(document.getElementById(`ind-${p}-actual-${i}`)?.value) || 0;
+  const peso = parseFloat(document.getElementById(`ind-${p}-peso-${i}`)?.value) || 0;
+  const rbue = parseFloat(document.getElementById(`ind-${p}-rbue-${i}`)?.value) ?? 80;
+  const rreg = parseFloat(document.getElementById(`ind-${p}-rreg-${i}`)?.value) ?? 60;
+  let cumpl = ideal !== 0 ? (actual / ideal) : 0;
+  let cumplPct = Math.round(cumpl * 100);
+  const fh = (cumpl * peso / 100);
+  setHTML(`ind-${p}-cumpl-${i}`, cumplPct + '%');
+  setHTML(`ind-${p}-fh-${i}`, (fh * 100).toFixed(1) + '%');
+  const bar = document.getElementById(`ind-${p}-bar-${i}`);
+  if (bar) bar.style.width = Math.min(cumplPct, 100) + '%';
+  // semaforo
+  const semEl = document.getElementById(`ind-${p}-sem-${i}`);
+  const semTxt = document.getElementById(`ind-${p}-semtxt-${i}`);
+  if (semEl) {
+    semEl.className = 'semaforo';
+    if (cumplPct >= rbue) { semEl.classList.add('sem-good'); if(semTxt) semTxt.textContent = 'Bueno'; }
+    else if (cumplPct >= rreg) { semEl.classList.add('sem-regular'); if(semTxt) semTxt.textContent = 'Regular'; }
+    else { semEl.classList.add('sem-bad'); if(semTxt) semTxt.textContent = 'Malo'; }
+  }
+  calcPerspectiva(p);
+}
+
+function calcPerspectiva(p) {
+  let totalFH = 0;
+  document.querySelectorAll(`[id^="ind-${p}-ideal-"]`).forEach(el => {
+    const i = el.id.split('-').pop();
+    const ideal = parseFloat(el.value) || 0;
+    const actual = parseFloat(document.getElementById(`ind-${p}-actual-${i}`)?.value) || 0;
+    const peso = parseFloat(document.getElementById(`ind-${p}-peso-${i}`)?.value) || 0;
+    const cumpl = ideal !== 0 ? (actual / ideal) : 0;
+    totalFH += cumpl * (peso / 100);
+  });
+  // update cuadro
+  const cm = document.getElementById(`cm-${p}-real`);
+  const cmhom = document.getElementById(`cm-${p}-hom`);
+  const peso = parseFloat(document.getElementById(`cm-${p}-peso`)?.value) || 0;
+  const homog = totalFH * (peso / 100);
+  if (cm) cm.textContent = (totalFH * 100).toFixed(1) + '%';
+  if (cmhom) cmhom.textContent = (homog * 100).toFixed(1) + '%';
+  updateCuadro();
+  updateInicio();
+}
+
+function calcCuadro() {
+  ['fin','cli','int','apr'].forEach(p => calcPerspectiva(p));
+}
+
+function updateCuadro() {
+  const perspectivas = ['fin','cli','int','apr'];
+  let totalHom = 0;
+  let totalPeso = 0;
+  perspectivas.forEach(p => {
+    const hom = parseFloat(document.getElementById(`cm-${p}-hom`)?.textContent) || 0;
+    const peso = parseFloat(document.getElementById(`cm-${p}-peso`)?.value) || 0;
+    totalHom += hom;
+    totalPeso += peso;
+    // semaforo per perspectiva
+    const semEl = document.getElementById(`cm-${p}-sem`);
+    if (semEl) {
+      semEl.className = 'semaforo';
+      const real = parseFloat(document.getElementById(`cm-${p}-real`)?.textContent) || 0;
+      if (real >= 80) semEl.classList.add('sem-good');
+      else if (real >= 60) semEl.classList.add('sem-regular');
+      else semEl.classList.add('sem-bad');
+    }
+  });
+  const totalEl = document.getElementById('cm-total-hom');
+  const pesoEl = document.getElementById('cm-total-peso');
+  const bigEl = document.getElementById('cm-factor-big');
+  const totSem = document.getElementById('cm-total-sem');
+  if (totalEl) totalEl.textContent = totalHom.toFixed(1) + '%';
+  if (pesoEl) pesoEl.textContent = totalPeso;
+  if (bigEl) {
+    bigEl.textContent = totalHom.toFixed(1) + '%';
+    bigEl.style.color = totalHom >= 80 ? 'var(--good)' : totalHom >= 60 ? 'var(--regular)' : 'var(--bad)';
+  }
+  if (totSem) {
+    totSem.className = 'semaforo';
+    if (totalHom >= 80) totSem.classList.add('sem-good');
+    else if (totalHom >= 60) totSem.classList.add('sem-regular');
+    else totSem.classList.add('sem-bad');
+  }
+  // update peso displays
+  updatePesoDisplays();
+}
+
+function updatePesoDisplays() {
+  const map = {
+    'fin-peso-disp': 'cm-fin-peso',
+    'cli-peso-disp': 'cm-cli-peso',
+    'int-peso-disp': 'cm-int-peso',
+    'apr-peso-disp': 'cm-apr-peso',
+    'ic-fin-peso': 'cm-fin-peso',
+    'ic-cli-peso': 'cm-cli-peso',
+    'ic-int-peso': 'cm-int-peso',
+    'ic-apr-peso': 'cm-apr-peso',
+  };
+  Object.entries(map).forEach(([disp, src]) => {
+    const srcEl = document.getElementById(src);
+    const dispEl = document.getElementById(disp);
+    if (srcEl && dispEl) dispEl.textContent = srcEl.value;
+  });
+}
+
+function updateInicio() {
+  ['fin','cli','int','apr'].forEach(p => {
+    const real = document.getElementById(`cm-${p}-real`)?.textContent || '–';
+    const el = document.getElementById(`ic-${p}-factor`);
+    if (el) el.textContent = real;
+  });
+}
+
+// ────────────────────────────────────────────
+// TENDENCIAS
+// ────────────────────────────────────────────
+let tendIdx = 0;
+function addTendencia(d) {
+  const i = tendIdx++;
+  const p = d?.pers || 'fin';
+  const gridId = `tend-${p}-grid`;
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  const div = document.createElement('div');
+  div.className = 'tend-card';
+  div.id = `tend-${i}`;
+  const ratio = d?.meta && d?.actual ? (parseFloat(d.actual)/parseFloat(d.meta)).toFixed(2) : '–';
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <select id="tend-pers-${i}" onchange="moveTendencia('${i}');save()" style="width:auto;font-size:11px;padding:4px 8px">
+        <option value="fin" ${p=='fin'?'selected':''}>Financiera</option>
+        <option value="cli" ${p=='cli'?'selected':''}>Cliente</option>
+        <option value="int" ${p=='int'?'selected':''}>Interna</option>
+        <option value="apr" ${p=='apr'?'selected':''}>Aprendizaje</option>
+      </select>
+      <button class="btn btn-danger btn-sm" onclick="removeEl('tend-${i}');save()">✕</button>
+    </div>
+    <div class="field"><label>Nombre del Indicador</label><input type="text" id="tend-nombre-${i}" value="${d?.nombre||''}" oninput="calcTend('${i}');save()"></div>
+    <div class="grid-2" style="margin-top:8px">
+      <div class="field"><label>Valor Meta (Mes)</label><input type="number" id="tend-meta-${i}" value="${d?.meta||''}" step="any" oninput="calcTend('${i}');save()"></div>
+      <div class="field"><label>Valor Actual</label><input type="number" id="tend-actual-${i}" value="${d?.actual||''}" step="any" oninput="calcTend('${i}');save()"></div>
+    </div>
+    <div class="tend-vals" style="margin-top:8px">
+      <div class="tend-val">
+        <div class="tend-val-label">Ratio</div>
+        <div class="tend-ratio" id="tend-ratio-${i}">${ratio}</div>
+      </div>
+    </div>`;
+  grid.appendChild(div);
+}
+function calcTend(i) {
+  const meta = parseFloat(document.getElementById(`tend-meta-${i}`)?.value)||0;
+  const actual = parseFloat(document.getElementById(`tend-actual-${i}`)?.value)||0;
+  const el = document.getElementById(`tend-ratio-${i}`);
+  if (el) el.textContent = meta ? (actual/meta).toFixed(2) : '–';
+}
+function moveTendencia(i) {
+  const p = document.getElementById(`tend-pers-${i}`)?.value;
+  const div = document.getElementById(`tend-${i}`);
+  if (div && p) document.getElementById(`tend-${p}-grid`)?.appendChild(div);
+  save();
+}
+function collectTendencias() {
+  const items = [];
+  document.querySelectorAll('[id^="tend-nombre-"]').forEach(el => {
+    const i = el.id.split('-').pop();
+    items.push({
+      pers: v(`tend-pers-${i}`), nombre: el.value,
+      meta: v(`tend-meta-${i}`), actual: v(`tend-actual-${i}`)
+    });
+  });
+  return items;
+}
+
+// ────────────────────────────────────────────
+// INDICADORES DE GESTION
+// ────────────────────────────────────────────
+let igIdx = 0;
+function addIG(d) {
+  const i = igIdx++;
+  const c = document.getElementById('ig-container');
+  const div = document.createElement('div');
+  div.className = 'ig-card';
+  div.id = `ig-${i}`;
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;">Indicador de Gestión #${i+1}</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="ig-pers-${i}" style="font-size:11px;padding:4px 8px;width:auto" oninput="save()">
+          <option value="fin" ${d?.pers=='fin'?'selected':''}>Financiera</option>
+          <option value="cli" ${d?.pers=='cli'?'selected':''}>Cliente</option>
+          <option value="int" ${d?.pers=='int'?'selected':''}>Interna</option>
+          <option value="apr" ${d?.pers=='apr'?'selected':''}>Aprendizaje</option>
+        </select>
+        <button class="btn btn-danger btn-sm" onclick="removeEl('ig-${i}');save()">✕</button>
+      </div>
+    </div>
+    <div class="ig-grid">
+      <div>
+        ${igField(`ig-nombre-${i}`, 'Nombre del Indicador', d?.nombre)}
+        ${igField(`ig-proposito-${i}`, 'Propósito', d?.proposito, true)}
+        ${igField(`ig-objest-${i}`, 'Objetivo Estratégico', d?.objest)}
+        ${igField(`ig-meta-${i}`, 'Meta', d?.meta)}
+        ${igField(`ig-formula-${i}`, 'Fórmula', d?.formula)}
+      </div>
+      <div>
+        ${igField(`ig-frecuencia-${i}`, 'Frecuencia', d?.frecuencia)}
+        ${igField(`ig-fuente-${i}`, 'Fuente de Datos', d?.fuente)}
+        ${igField(`ig-responsable-${i}`, 'Responsable', d?.responsable)}
+        ${igField(`ig-quehace-${i}`, 'Qué Hace', d?.quehace, true)}
+        ${igField(`ig-obs-${i}`, 'Observaciones', d?.obs, true)}
+      </div>
+    </div>`;
+  c.appendChild(div);
+}
+function igField(id, label, val, area) {
+  if (area) return `<div class="ig-field"><label>${label}</label><textarea id="${id}" rows="2" oninput="save()">${val||''}</textarea></div>`;
+  return `<div class="ig-field"><label>${label}</label><input type="text" id="${id}" value="${val||''}" oninput="save()"></div>`;
+}
+function collectIGs() {
+  const items = [];
+  document.querySelectorAll('[id^="ig-nombre-"]').forEach(el => {
+    const i = el.id.split('-').pop();
+    items.push({
+      pers: v(`ig-pers-${i}`), nombre: el.value,
+      proposito: v(`ig-proposito-${i}`), objest: v(`ig-objest-${i}`),
+      meta: v(`ig-meta-${i}`), formula: v(`ig-formula-${i}`),
+      frecuencia: v(`ig-frecuencia-${i}`), fuente: v(`ig-fuente-${i}`),
+      responsable: v(`ig-responsable-${i}`), quehace: v(`ig-quehace-${i}`),
+      obs: v(`ig-obs-${i}`)
+    });
+  });
+  return items;
+}
+function collectInds(p) {
+  const items = [];
+  document.querySelectorAll(`[id^="ind-${p}-ideal-"]`).forEach(el => {
+    const i = el.id.split('-').pop();
+    items.push({
+      obj: v(`ind-${p}-obj-${i}`), meta: v(`ind-${p}-meta-${i}`),
+      nombre: v(`ind-${p}-nombre-${i}`), ideal: v(`ind-${p}-ideal-${i}`),
+      actual: v(`ind-${p}-actual-${i}`), peso: v(`ind-${p}-peso-${i}`),
+      rbue: v(`ind-${p}-rbue-${i}`), rreg: v(`ind-${p}-rreg-${i}`),
+      res: v(`ind-${p}-res-${i}`)
+    });
+  });
+  return items;
+}
+
+// ────────────────────────────────────────────
+// UTIL
+// ────────────────────────────────────────────
+function removeEl(id) { const el = document.getElementById(id); if (el) el.remove(); }
+function setHTML(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+function exportData() {
+  collectData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'BSC_' + (data.org.name || 'data') + '_' + (data.org.year || '') + '.json';
+  a.click();
+}
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      data = JSON.parse(ev.target.result);
+      // clear containers
+      ['metas-container','politicas-container','objetivos-container',
+       'fin-inds','cli-inds','int-inds','apr-inds',
+       'tend-fin-grid','tend-cli-grid','tend-int-grid','tend-apr-grid',
+       'ig-container'].forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML=''; });
+      metaIdx = 0; polIdx = 0; objIdx = 0;
+      indIdx = { fin:0, cli:0, int:0, apr:0 };
+      tendIdx = 0; igIdx = 0;
+      loadData();
+      setStatus('Datos importados correctamente ✓', true);
+    } catch(err) { alert('Error al importar: archivo JSON inválido'); }
+  };
+  reader.readAsText(file);
+}
+
+// ────────────────────────────────────────────
+// INIT
+// ────────────────────────────────────────────
+loadData();
+updateCuadro();
+</script>
+</body>
+</html>
